@@ -21,10 +21,15 @@ func (s *Service) TransitionWaybill(id, to string) (*model.Waybill, error) {
 	if err := s.store.UpdateWaybill(e); err != nil {
 		return nil, err
 	}
+	// 签收发生在目的网点，其余轨迹节点挂在始发网点。
+	station := e.OriginStationID
+	if to == model.WaybillStatusDelivered {
+		station = e.DestStationID
+	}
 	ev := &model.TrackingEvent{
 		ID:          idgen.Hex(),
 		WaybillID:   e.ID,
-		Station:     e.OriginStationID,
+		Station:     station,
 		EventType:   to,
 		Description: "运单状态变更为 " + to,
 		CreatedAt:   time.Now(),
