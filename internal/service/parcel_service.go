@@ -18,11 +18,14 @@ func (s *Service) CreatePackage(input model.Package) (*model.Package, error) {
 	input.CreatedAt = now
 	input.UpdatedAt = now
 	e := &model.Package{
-		Code: input.Code,
+		ID:        input.ID,
+		Code:      input.Code,
 		Recipient: input.Recipient,
-		Phone: input.Phone,
-		Weight: input.Weight,
-		Status: input.Status,
+		Phone:     input.Phone,
+		Weight:    input.Weight,
+		Status:    input.Status,
+		CreatedAt: input.CreatedAt,
+		UpdatedAt: input.UpdatedAt,
 	}
 	if err := s.store.CreatePackage(e); err != nil {
 		return nil, err
