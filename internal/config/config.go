@@ -11,7 +11,6 @@ import (
 type Config struct {
 	Addr        string
 	MaxPageSize int
-
 }
 
 // Load 从环境变量加载配置。
