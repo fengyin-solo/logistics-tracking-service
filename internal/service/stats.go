@@ -107,9 +107,11 @@ func (s *Service) GetDeliveryStats() *DeliveryStats {
 		case model.WaybillStatusCancelled:
 			ds.Cancelled++
 			finished++
-		case model.WaybillStatusCreated:
+		case model.WaybillStatusCreated, model.WaybillStatusOutForDelivery:
+			// created 与 out_for_delivery（待派送员揽派）归入创建桶，
+			// 避免派送中的单子被塞进在途桶而虚增运营看板。
 			ds.Created++
-		default:
+		case model.WaybillStatusPickedUp, model.WaybillStatusInTransit:
 			ds.InTransit++
 		}
 	}
