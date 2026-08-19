@@ -85,13 +85,8 @@ func (s *Server) updateWaybill(w http.ResponseWriter, r *http.Request) {
 		httpx.BadRequest(w, "请求体解析失败: "+err.Error())
 		return
 	}
-	e, err := s.svc.UpdateWaybill(r.PathValue("id"), model.Waybill{
-		Number:          req.Number,
-		OriginStationID: req.OriginStationID,
-		DestStationID:   req.DestStationID,
-		PackageID:       req.PackageID,
-		Status:          req.Status,
-	})
+	patch := model.NewWaybillPatch(req.Number, req.OriginStationID, req.DestStationID, req.PackageID, req.Status)
+	e, err := s.svc.UpdateWaybill(r.PathValue("id"), patch)
 	if err != nil {
 		writeServiceError(w, err)
 		return

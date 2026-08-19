@@ -12,7 +12,8 @@ func (s *MemoryStore) CreateWaybill(e *model.Waybill) error {
 			return ErrConflict
 		}
 	}
-	s.waybill[e.ID] = e
+	copy := *e
+	s.waybill[e.ID] = &copy
 	return nil
 }
 func (s *MemoryStore) GetWaybill(id string) (*model.Waybill, error) {
@@ -54,7 +55,8 @@ func (s *MemoryStore) UpdateWaybill(e *model.Waybill) error {
 			return ErrConflict
 		}
 	}
-	s.waybill[e.ID] = e
+	copy := *e
+	s.waybill[e.ID] = &copy
 	return nil
 }
 func (s *MemoryStore) DeleteWaybill(id string) error {

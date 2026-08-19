@@ -68,11 +68,7 @@ func (s *Service) UpdateWaybill(id string, patch model.Waybill) (*model.Waybill,
 	if err != nil {
 		return nil, err
 	}
-	exist.Number = patch.Number
-	exist.OriginStationID = patch.OriginStationID
-	exist.DestStationID = patch.DestStationID
-	exist.PackageID = patch.PackageID
-	exist.Status = patch.Status
+	exist.ApplyPatch(patch)
 	exist.UpdatedAt = time.Now()
 	if err := exist.Validate(); err != nil {
 		return nil, err

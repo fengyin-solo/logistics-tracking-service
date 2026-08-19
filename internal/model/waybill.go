@@ -42,6 +42,34 @@ type Waybill struct {
 }
 
 // Validate 校验字段合法性。
+func (e *Waybill) ApplyPatch(patch Waybill) {
+	if strings.TrimSpace(patch.Number) != "" {
+		e.Number = patch.Number
+	}
+	if strings.TrimSpace(patch.OriginStationID) != "" {
+		e.OriginStationID = patch.OriginStationID
+	}
+	if strings.TrimSpace(patch.DestStationID) != "" {
+		e.DestStationID = patch.DestStationID
+	}
+	if strings.TrimSpace(patch.PackageID) != "" {
+		e.PackageID = patch.PackageID
+	}
+	if strings.TrimSpace(patch.Status) != "" {
+		e.Status = patch.Status
+	}
+}
+
+func NewWaybillPatch(number, originStationID, destStationID, packageID, status string) Waybill {
+	return Waybill{
+		Number:          number,
+		OriginStationID: originStationID,
+		DestStationID:   destStationID,
+		PackageID:       packageID,
+		Status:          status,
+	}
+}
+
 func (e *Waybill) Validate() error {
 	e.Number = strings.TrimSpace(e.Number)
 	if e.Number == "" {
