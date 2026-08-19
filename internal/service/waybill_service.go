@@ -63,16 +63,28 @@ func (s *Service) GetWaybill(id string) (*model.Waybill, error) {
 }
 
 // UpdateWaybill 更新运单可编辑字段。
+// 采用部分更新语义：仅合并本次提交的非空字段，未提供的字段保持原值，
+// 避免只改运单号等场景下把已揽收等状态退回 created。
 func (s *Service) UpdateWaybill(id string, patch model.Waybill) (*model.Waybill, error) {
 	exist, err := s.store.GetWaybill(id)
 	if err != nil {
 		return nil, err
 	}
-	exist.Number = patch.Number
-	exist.OriginStationID = patch.OriginStationID
-	exist.DestStationID = patch.DestStationID
-	exist.PackageID = patch.PackageID
-	exist.Status = patch.Status
+	if patch.Number != "" {
+		exist.Number = patch.Number
+	}
+	if patch.OriginStationID != "" {
+		exist.OriginStationID = patch.OriginStationID
+	}
+	if patch.DestStationID != "" {
+		exist.DestStationID = patch.DestStationID
+	}
+	if patch.PackageID != "" {
+		exist.PackageID = patch.PackageID
+	}
+	if patch.Status != "" {
+		exist.Status = patch.Status
+	}
 	exist.UpdatedAt = time.Now()
 	if err := exist.Validate(); err != nil {
 		return nil, err
