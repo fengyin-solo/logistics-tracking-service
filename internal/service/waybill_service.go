@@ -18,11 +18,14 @@ func (s *Service) CreateWaybill(input model.Waybill) (*model.Waybill, error) {
 	input.CreatedAt = now
 	input.UpdatedAt = now
 	e := &model.Waybill{
-		Number: input.Number,
+		ID:              input.ID,
+		Number:          input.Number,
 		OriginStationID: input.OriginStationID,
-		DestStationID: input.DestStationID,
-		PackageID: input.PackageID,
-		Status: input.Status,
+		DestStationID:   input.DestStationID,
+		PackageID:       input.PackageID,
+		Status:          input.Status,
+		CreatedAt:       input.CreatedAt,
+		UpdatedAt:       input.UpdatedAt,
 	}
 	if err := s.store.CreateWaybill(e); err != nil {
 		return nil, err
