@@ -39,7 +39,8 @@ func (s *MemoryStore) ListWaybills() []*model.Waybill {
 	defer s.mu.RUnlock()
 	list := make([]*model.Waybill, 0, len(s.waybill))
 	for _, e := range s.waybill {
-		list = append(list, e)
+		copy := *e
+		list = append(list, &copy)
 	}
 	return list
 }

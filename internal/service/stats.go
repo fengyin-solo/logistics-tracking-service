@@ -107,9 +107,9 @@ func (s *Service) GetDeliveryStats() *DeliveryStats {
 		case model.WaybillStatusCancelled:
 			ds.Cancelled++
 			finished++
-		case model.WaybillStatusCreated:
+		case model.WaybillStatusCreated, model.WaybillStatusOutForDelivery:
 			ds.Created++
-		default:
+		case model.WaybillStatusPickedUp, model.WaybillStatusInTransit:
 			ds.InTransit++
 		}
 	}

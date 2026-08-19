@@ -23,7 +23,8 @@ func (s *Server) stationWorkloads(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) deliveryStats(w http.ResponseWriter, r *http.Request) {
-	httpx.OK(w, s.svc.GetDeliveryStats())
+	result := s.svc.GetDeliveryStats()
+	httpx.OK(w, result)
 }
 
 func (s *Server) eventTypeStats(w http.ResponseWriter, r *http.Request) {
