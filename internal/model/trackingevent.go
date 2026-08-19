@@ -17,6 +17,19 @@ type TrackingEvent struct {
 }
 
 // Validate 校验字段合法性。
+func (e *TrackingEvent) ApplyPatch(patch TrackingEvent) {
+	if strings.TrimSpace(patch.WaybillID) != "" {
+		e.WaybillID = patch.WaybillID
+	}
+	if strings.TrimSpace(patch.Station) != "" {
+		e.Station = patch.Station
+	}
+	if strings.TrimSpace(patch.EventType) != "" {
+		e.EventType = patch.EventType
+	}
+	e.Description = patch.Description
+}
+
 func (e *TrackingEvent) Validate() error {
 	e.WaybillID = strings.TrimSpace(e.WaybillID)
 	if e.WaybillID == "" {

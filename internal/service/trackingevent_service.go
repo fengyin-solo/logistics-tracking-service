@@ -67,10 +67,7 @@ func (s *Service) UpdateTrackingEvent(id string, patch model.TrackingEvent) (*mo
 	if err != nil {
 		return nil, err
 	}
-	exist.WaybillID = patch.WaybillID
-	exist.Station = patch.Station
-	exist.EventType = patch.EventType
-	exist.Description = patch.Description
+	exist.ApplyPatch(patch)
 	exist.UpdatedAt = time.Now()
 	if err := exist.Validate(); err != nil {
 		return nil, err
