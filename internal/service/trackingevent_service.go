@@ -18,10 +18,13 @@ func (s *Service) CreateTrackingEvent(input model.TrackingEvent) (*model.Trackin
 	input.CreatedAt = now
 	input.UpdatedAt = now
 	e := &model.TrackingEvent{
-		WaybillID: input.WaybillID,
-		Station: input.Station,
-		EventType: input.EventType,
+		ID:          input.ID,
+		WaybillID:   input.WaybillID,
+		Station:     input.Station,
+		EventType:   input.EventType,
 		Description: input.Description,
+		CreatedAt:   input.CreatedAt,
+		UpdatedAt:   input.UpdatedAt,
 	}
 	if err := s.store.CreateTrackingEvent(e); err != nil {
 		return nil, err
