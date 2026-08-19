@@ -52,12 +52,13 @@ type StationWorkload struct {
 // GetStationWorkloads 统计每个网点作为始发/目的网点的运单数量。
 func (s *Service) GetStationWorkloads() []StationWorkload {
 	nameByID := make(map[string]string)
+	seen := make(map[string]bool)
 	for _, st := range s.store.ListStations() {
 		nameByID[st.ID] = st.Name
+		seen[st.ID] = true
 	}
 	outgoing := make(map[string]int)
 	incoming := make(map[string]int)
-	seen := make(map[string]bool)
 	for _, wb := range s.store.ListWaybills() {
 		if wb.OriginStationID != "" {
 			outgoing[wb.OriginStationID]++
