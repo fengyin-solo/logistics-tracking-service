@@ -41,8 +41,9 @@ func (s *Service) ListTrackingEvents(filter model.TrackingEventFilter, page, siz
 			matched = append(matched, e)
 		}
 	}
+	// 轨迹按时间正序排列（揽收在前、派送在后），方便客服按发生顺序查看。
 	sort.Slice(matched, func(i, j int) bool {
-		return matched[i].CreatedAt.After(matched[j].CreatedAt)
+		return matched[i].CreatedAt.Before(matched[j].CreatedAt)
 	})
 	total := len(matched)
 	start := (page - 1) * size
