@@ -23,7 +23,8 @@ func (e *Package) Validate() error {
 	if e.Code == "" {
 		return NewValidationError("code", "包裹编号不能为空")
 	}
-	if strings.TrimSpace(e.Recipient) == "" {
+	e.Recipient = strings.TrimSpace(e.Recipient)
+	if e.Recipient == "" {
 		return NewValidationError("recipient", "收件人不能为空")
 	}
 	e.Phone = strings.TrimSpace(e.Phone)
