@@ -18,11 +18,11 @@ func (s *Server) registerPackageRoutes(mux *http.ServeMux) {
 }
 
 type createPackageRequest struct {
-	Code string `json:"code"`
-	Recipient string `json:"recipient"`
-	Phone string `json:"phone"`
-	Weight float64 `json:"weight"`
-	Status string `json:"status"`
+	Code      string  `json:"code"`
+	Recipient string  `json:"recipient"`
+	Phone     string  `json:"phone"`
+	Weight    float64 `json:"weight"`
+	Status    string  `json:"status"`
 }
 
 func (s *Server) createPackage(w http.ResponseWriter, r *http.Request) {
@@ -32,11 +32,11 @@ func (s *Server) createPackage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.CreatePackage(model.Package{
-		Code: req.Code,
+		Code:      req.Code,
 		Recipient: req.Recipient,
-		Phone: req.Phone,
-		Weight: req.Weight,
-		Status: req.Status,
+		Phone:     req.Phone,
+		Weight:    req.Weight,
+		Status:    req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -48,9 +48,9 @@ func (s *Server) createPackage(w http.ResponseWriter, r *http.Request) {
 func (s *Server) listPackages(w http.ResponseWriter, r *http.Request) {
 	pp := httpx.ParsePagination(r, 20, s.maxPageSize())
 	filter := model.PackageFilter{
-		Code: r.URL.Query().Get("code"),
+		Code:      r.URL.Query().Get("code"),
 		Recipient: r.URL.Query().Get("recipient"),
-		Status: r.URL.Query().Get("status"),
+		Status:    r.URL.Query().Get("status"),
 	}
 	items, total, err := s.svc.ListPackages(filter, pp.Page, pp.Size)
 	if err != nil {
@@ -73,11 +73,11 @@ func (s *Server) getPackage(w http.ResponseWriter, r *http.Request) {
 }
 
 type updatePackageRequest struct {
-	Code string `json:"code"`
-	Recipient string `json:"recipient"`
-	Phone string `json:"phone"`
-	Weight float64 `json:"weight"`
-	Status string `json:"status"`
+	Code      string  `json:"code"`
+	Recipient string  `json:"recipient"`
+	Phone     string  `json:"phone"`
+	Weight    float64 `json:"weight"`
+	Status    string  `json:"status"`
 }
 
 func (s *Server) updatePackage(w http.ResponseWriter, r *http.Request) {
@@ -87,11 +87,11 @@ func (s *Server) updatePackage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.UpdatePackage(r.PathValue("id"), model.Package{
-		Code: req.Code,
+		Code:      req.Code,
 		Recipient: req.Recipient,
-		Phone: req.Phone,
-		Weight: req.Weight,
-		Status: req.Status,
+		Phone:     req.Phone,
+		Weight:    req.Weight,
+		Status:    req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)

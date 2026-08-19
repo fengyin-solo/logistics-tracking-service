@@ -11,7 +11,7 @@ import (
 func (s *Service) TransitionWaybill(id, to string) (*model.Waybill, error) {
 	e, err := s.store.GetWaybill(id)
 	if err != nil {
-		return nil, err
+		return nil, model.NewValidationError("id", "运单不存在")
 	}
 	if !model.CanTransitionWaybill(e.Status, to) {
 		return nil, model.NewValidationError("status", "运单状态流转不合法")
