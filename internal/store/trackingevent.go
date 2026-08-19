@@ -7,7 +7,8 @@ import (
 func (s *MemoryStore) CreateTrackingEvent(e *model.TrackingEvent) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.trackingevent[e.ID] = e
+	copy := *e
+	s.trackingevent[e.ID] = &copy
 	return nil
 }
 func (s *MemoryStore) GetTrackingEvent(id string) (*model.TrackingEvent, error) {
@@ -34,7 +35,8 @@ func (s *MemoryStore) UpdateTrackingEvent(e *model.TrackingEvent) error {
 	if _, ok := s.trackingevent[e.ID]; !ok {
 		return ErrNotFound
 	}
-	s.trackingevent[e.ID] = e
+	copy := *e
+	s.trackingevent[e.ID] = &copy
 	return nil
 }
 func (s *MemoryStore) DeleteTrackingEvent(id string) error {

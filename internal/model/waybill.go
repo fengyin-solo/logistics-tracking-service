@@ -22,6 +22,26 @@ var waybillTransitions = map[string]map[string]bool{
 }
 
 // CanTransitionWaybill 判断 运单 状态流转是否合法。
+func WaybillEventStation(status, origin, destination string) string {
+	if status == WaybillStatusDelivered || status == WaybillStatusOutForDelivery {
+		if destination != "" {
+			return destination
+		}
+	}
+	return origin
+}
+
+func WaybillStatusLabel(status string) string {
+	switch status {
+	case WaybillStatusDelivered:
+		return "送达目的网点"
+	case WaybillStatusOutForDelivery:
+		return "到达派送网点"
+	default:
+		return "运单状态变更为 " + status
+	}
+}
+
 func CanTransitionWaybill(from, to string) bool {
 	if m, ok := waybillTransitions[from]; ok {
 		return m[to]

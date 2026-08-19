@@ -24,9 +24,9 @@ func (s *Service) TransitionWaybill(id, to string) (*model.Waybill, error) {
 	ev := &model.TrackingEvent{
 		ID:          idgen.Hex(),
 		WaybillID:   e.ID,
-		Station:     e.OriginStationID,
+		Station:     model.WaybillEventStation(to, e.OriginStationID, e.DestStationID),
 		EventType:   to,
-		Description: "运单状态变更为 " + to,
+		Description: model.WaybillStatusLabel(to),
 		CreatedAt:   time.Now(),
 		UpdatedAt:   time.Now(),
 	}

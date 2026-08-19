@@ -23,6 +23,9 @@ func (e *TrackingEvent) Validate() error {
 		return NewValidationError("waybill_id", "运单ID不能为空")
 	}
 	e.Station = strings.TrimSpace(e.Station)
+	if e.Station == "" {
+		return NewValidationError("station", "轨迹网点不能为空")
+	}
 	e.EventType = strings.TrimSpace(e.EventType)
 	if e.EventType != "picked_up" && e.EventType != "in_transit" && e.EventType != "out_for_delivery" && e.EventType != "delivered" && e.EventType != "cancelled" {
 		return NewValidationError("event_type", "事件类型取值不合法")

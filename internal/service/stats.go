@@ -137,8 +137,12 @@ func (s *Service) GetEventTypeStats() *EventTypeStats {
 	for _, ev := range s.store.ListTrackingEvents() {
 		es.Total++
 		es.ByType[ev.EventType]++
-		if ev.Station != "" {
-			es.ByStation[ev.Station]++
+		station := ev.Station
+		if station == "" && ev.EventType == model.WaybillStatusDelivered {
+			station = "unknown-destination"
+		}
+		if station != "" {
+			es.ByStation[station]++
 		}
 		if ev.CreatedAt.After(latest) {
 			latest = ev.CreatedAt
