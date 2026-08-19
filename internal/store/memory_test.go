@@ -8,7 +8,7 @@ import (
 
 func TestMemoryStore_Station(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Station{ID: "id1", Name: "test", City: "test", Address: "test", Status: "active",}
+	e := &model.Station{ID: "id1", Name: "test", City: "test", Address: "test", Status: "active"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateStation(e); err != nil {
@@ -52,8 +52,8 @@ func TestMemoryStore_Station(t *testing.T) {
 }
 func TestMemoryStore_Station_Unique(t *testing.T) {
 	s := NewMemoryStore()
-	a := &model.Station{ID: "a", Name: "test", City: "test", Address: "test", Status: "active",}
-	b := &model.Station{ID: "b", Name: "test", City: "test", Address: "test", Status: "active",}
+	a := &model.Station{ID: "a", Name: "test", City: "test", Address: "test", Status: "active"}
+	b := &model.Station{ID: "b", Name: "test", City: "test", Address: "test", Status: "active"}
 	if err := s.CreateStation(a); err != nil {
 		t.Fatalf("create a: %v", err)
 	}
@@ -63,7 +63,7 @@ func TestMemoryStore_Station_Unique(t *testing.T) {
 }
 func TestMemoryStore_Package(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Package{ID: "id1", Code: "test", Recipient: "test", Phone: "test", Weight: 99.5, Status: "pending",}
+	e := &model.Package{ID: "id1", Code: "test", Recipient: "test", Phone: "test", Weight: 99.5, Status: "pending"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreatePackage(e); err != nil {
@@ -107,8 +107,8 @@ func TestMemoryStore_Package(t *testing.T) {
 }
 func TestMemoryStore_Package_Unique(t *testing.T) {
 	s := NewMemoryStore()
-	a := &model.Package{ID: "a", Code: "test", Recipient: "test", Phone: "test", Weight: 99.5, Status: "pending",}
-	b := &model.Package{ID: "b", Code: "test", Recipient: "test", Phone: "test", Weight: 99.5, Status: "pending",}
+	a := &model.Package{ID: "a", Code: "test", Recipient: "test", Phone: "test", Weight: 99.5, Status: "pending"}
+	b := &model.Package{ID: "b", Code: "test", Recipient: "test", Phone: "test", Weight: 99.5, Status: "pending"}
 	if err := s.CreatePackage(a); err != nil {
 		t.Fatalf("create a: %v", err)
 	}
@@ -118,7 +118,7 @@ func TestMemoryStore_Package_Unique(t *testing.T) {
 }
 func TestMemoryStore_Waybill(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Waybill{ID: "id1", Number: "test", OriginStationID: "test", DestStationID: "test", PackageID: "test", Status: "created",}
+	e := &model.Waybill{ID: "id1", Number: "test", OriginStationID: "test", DestStationID: "test", PackageID: "test", Status: "created"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateWaybill(e); err != nil {
@@ -162,8 +162,8 @@ func TestMemoryStore_Waybill(t *testing.T) {
 }
 func TestMemoryStore_Waybill_Unique(t *testing.T) {
 	s := NewMemoryStore()
-	a := &model.Waybill{ID: "a", Number: "test", OriginStationID: "test", DestStationID: "test", PackageID: "test", Status: "created",}
-	b := &model.Waybill{ID: "b", Number: "test", OriginStationID: "test", DestStationID: "test", PackageID: "test", Status: "created",}
+	a := &model.Waybill{ID: "a", Number: "test", OriginStationID: "test", DestStationID: "test", PackageID: "test", Status: "created"}
+	b := &model.Waybill{ID: "b", Number: "test", OriginStationID: "test", DestStationID: "test", PackageID: "test", Status: "created"}
 	if err := s.CreateWaybill(a); err != nil {
 		t.Fatalf("create a: %v", err)
 	}
@@ -173,7 +173,7 @@ func TestMemoryStore_Waybill_Unique(t *testing.T) {
 }
 func TestMemoryStore_TrackingEvent(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.TrackingEvent{ID: "id1", WaybillID: "test", Station: "test", EventType: "picked_up", Description: "test",}
+	e := &model.TrackingEvent{ID: "id1", WaybillID: "test", Station: "test", EventType: "picked_up", Description: "test"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateTrackingEvent(e); err != nil {
