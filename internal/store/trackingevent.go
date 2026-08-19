@@ -24,7 +24,8 @@ func (s *MemoryStore) ListTrackingEvents() []*model.TrackingEvent {
 	defer s.mu.RUnlock()
 	list := make([]*model.TrackingEvent, 0, len(s.trackingevent))
 	for _, e := range s.trackingevent {
-		list = append(list, e)
+		copy := *e
+		list = append(list, &copy)
 	}
 	return list
 }

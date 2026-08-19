@@ -33,10 +33,24 @@ func (e *TrackingEvent) Validate() error {
 
 // TrackingEventFilter 查询过滤条件。
 type TrackingEventFilter struct {
-	WaybillID string
+	WaybillID   string
+	OldestFirst bool
 }
 
 // Match 判断实体是否命中过滤条件。
+func TrackingEventLess(a, b *TrackingEvent, oldestFirst bool) bool {
+	if oldestFirst {
+		if a.CreatedAt.Equal(b.CreatedAt) {
+			return a.EventType < b.EventType
+		}
+		return a.CreatedAt.Before(b.CreatedAt)
+	}
+	if a.CreatedAt.Equal(b.CreatedAt) {
+		return a.EventType > b.EventType
+	}
+	return a.CreatedAt.After(b.CreatedAt)
+}
+
 func (f TrackingEventFilter) Match(e *TrackingEvent) bool {
 	if f.WaybillID != "" && e.WaybillID != f.WaybillID {
 		return false

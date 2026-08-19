@@ -41,8 +41,8 @@ func (s *Service) ListTrackingEvents(filter model.TrackingEventFilter, page, siz
 			matched = append(matched, e)
 		}
 	}
-	sort.Slice(matched, func(i, j int) bool {
-		return matched[i].CreatedAt.After(matched[j].CreatedAt)
+	sort.SliceStable(matched, func(i, j int) bool {
+		return model.TrackingEventLess(matched[i], matched[j], filter.OldestFirst || filter.WaybillID != "")
 	})
 	total := len(matched)
 	start := (page - 1) * size

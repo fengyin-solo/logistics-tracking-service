@@ -32,7 +32,7 @@ func (s *Server) transitionWaybill(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) listWaybillEvents(w http.ResponseWriter, r *http.Request) {
 	pp := httpx.ParsePagination(r, 20, s.maxPageSize())
-	items, total, err := s.svc.ListTrackingEvents(model.TrackingEventFilter{WaybillID: r.PathValue("id")}, pp.Page, pp.Size)
+	items, total, err := s.svc.ListTrackingEvents(model.TrackingEventFilter{WaybillID: r.PathValue("id"), OldestFirst: true}, pp.Page, pp.Size)
 	if err != nil {
 		writeServiceError(w, err)
 		return
