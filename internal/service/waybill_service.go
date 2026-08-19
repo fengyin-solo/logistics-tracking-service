@@ -35,6 +35,9 @@ func (s *Service) CreateWaybill(input model.Waybill) (*model.Waybill, error) {
 
 // ListWaybills 分页查询运单。
 func (s *Service) ListWaybills(filter model.WaybillFilter, page, size int) ([]*model.Waybill, int, error) {
+	if page < 1 {
+		page = 1
+	}
 	all := s.store.ListWaybills()
 	matched := make([]*model.Waybill, 0, len(all))
 	for _, e := range all {
@@ -46,6 +49,9 @@ func (s *Service) ListWaybills(filter model.WaybillFilter, page, size int) ([]*m
 		return matched[i].CreatedAt.After(matched[j].CreatedAt)
 	})
 	total := len(matched)
+	if size <= 0 || size > total {
+		size = total
+	}
 	start := (page - 1) * size
 	if start >= total {
 		return []*model.Waybill{}, total, nil
