@@ -22,14 +22,16 @@ func (s *MemoryStore) GetPackage(id string) (*model.Package, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return e, nil
+	copy := *e
+	return &copy, nil
 }
 func (s *MemoryStore) GetPackageByCode(v string) (*model.Package, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	for _, e := range s.parcel {
 		if e.Code == v {
-			return e, nil
+			copy := *e
+			return &copy, nil
 		}
 	}
 	return nil, ErrNotFound
@@ -39,7 +41,8 @@ func (s *MemoryStore) ListPackages() []*model.Package {
 	defer s.mu.RUnlock()
 	list := make([]*model.Package, 0, len(s.parcel))
 	for _, e := range s.parcel {
-		list = append(list, e)
+		copy := *e
+		list = append(list, &copy)
 	}
 	return list
 }
