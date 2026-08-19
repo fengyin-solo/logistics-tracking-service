@@ -18,9 +18,9 @@ func (s *Server) registerTrackingEventRoutes(mux *http.ServeMux) {
 }
 
 type createTrackingEventRequest struct {
-	WaybillID string `json:"waybill_id"`
-	Station string `json:"station"`
-	EventType string `json:"event_type"`
+	WaybillID   string `json:"waybill_id"`
+	Station     string `json:"station"`
+	EventType   string `json:"event_type"`
 	Description string `json:"description"`
 }
 
@@ -31,9 +31,9 @@ func (s *Server) createTrackingEvent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.CreateTrackingEvent(model.TrackingEvent{
-		WaybillID: req.WaybillID,
-		Station: req.Station,
-		EventType: req.EventType,
+		WaybillID:   req.WaybillID,
+		Station:     req.Station,
+		EventType:   req.EventType,
 		Description: req.Description,
 	})
 	if err != nil {
@@ -69,9 +69,9 @@ func (s *Server) getTrackingEvent(w http.ResponseWriter, r *http.Request) {
 }
 
 type updateTrackingEventRequest struct {
-	WaybillID string `json:"waybill_id"`
-	Station string `json:"station"`
-	EventType string `json:"event_type"`
+	WaybillID   string `json:"waybill_id"`
+	Station     string `json:"station"`
+	EventType   string `json:"event_type"`
 	Description string `json:"description"`
 }
 
@@ -82,9 +82,9 @@ func (s *Server) updateTrackingEvent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.UpdateTrackingEvent(r.PathValue("id"), model.TrackingEvent{
-		WaybillID: req.WaybillID,
-		Station: req.Station,
-		EventType: req.EventType,
+		WaybillID:   req.WaybillID,
+		Station:     req.Station,
+		EventType:   req.EventType,
 		Description: req.Description,
 	})
 	if err != nil {

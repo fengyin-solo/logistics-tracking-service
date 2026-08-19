@@ -74,26 +74,38 @@ func (l *Logger) SetLevel(level Level) { l.mu.Lock(); defer l.mu.Unlock(); l.lev
 
 // Debugf 输出 debug 日志。
 func (l *Logger) Debugf(format string, args ...interface{}) {
-	l.mu.Lock(); defer l.mu.Unlock()
-	if l.level <= LevelDebug { l.debug.Printf(format, args...) }
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.level <= LevelDebug {
+		l.debug.Printf(format, args...)
+	}
 }
 
 // Infof 输出 info 日志。
 func (l *Logger) Infof(format string, args ...interface{}) {
-	l.mu.Lock(); defer l.mu.Unlock()
-	if l.level <= LevelInfo { l.info.Printf(format, args...) }
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.level <= LevelInfo {
+		l.info.Printf(format, args...)
+	}
 }
 
 // Warnf 输出 warn 日志。
 func (l *Logger) Warnf(format string, args ...interface{}) {
-	l.mu.Lock(); defer l.mu.Unlock()
-	if l.level <= LevelWarn { l.warn.Printf(format, args...) }
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.level <= LevelWarn {
+		l.warn.Printf(format, args...)
+	}
 }
 
 // Errorf 输出 error 日志。
 func (l *Logger) Errorf(format string, args ...interface{}) {
-	l.mu.Lock(); defer l.mu.Unlock()
-	if l.level <= LevelError { l.err.Printf(format, args...) }
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.level <= LevelError {
+		l.err.Printf(format, args...)
+	}
 }
 
 // Printf 兼容标准库输出。

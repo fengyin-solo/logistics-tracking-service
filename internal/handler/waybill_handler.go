@@ -18,11 +18,11 @@ func (s *Server) registerWaybillRoutes(mux *http.ServeMux) {
 }
 
 type createWaybillRequest struct {
-	Number string `json:"number"`
+	Number          string `json:"number"`
 	OriginStationID string `json:"origin_station_id"`
-	DestStationID string `json:"dest_station_id"`
-	PackageID string `json:"package_id"`
-	Status string `json:"status"`
+	DestStationID   string `json:"dest_station_id"`
+	PackageID       string `json:"package_id"`
+	Status          string `json:"status"`
 }
 
 func (s *Server) createWaybill(w http.ResponseWriter, r *http.Request) {
@@ -32,11 +32,11 @@ func (s *Server) createWaybill(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.CreateWaybill(model.Waybill{
-		Number: req.Number,
+		Number:          req.Number,
 		OriginStationID: req.OriginStationID,
-		DestStationID: req.DestStationID,
-		PackageID: req.PackageID,
-		Status: req.Status,
+		DestStationID:   req.DestStationID,
+		PackageID:       req.PackageID,
+		Status:          req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -72,11 +72,11 @@ func (s *Server) getWaybill(w http.ResponseWriter, r *http.Request) {
 }
 
 type updateWaybillRequest struct {
-	Number string `json:"number"`
+	Number          string `json:"number"`
 	OriginStationID string `json:"origin_station_id"`
-	DestStationID string `json:"dest_station_id"`
-	PackageID string `json:"package_id"`
-	Status string `json:"status"`
+	DestStationID   string `json:"dest_station_id"`
+	PackageID       string `json:"package_id"`
+	Status          string `json:"status"`
 }
 
 func (s *Server) updateWaybill(w http.ResponseWriter, r *http.Request) {
@@ -86,11 +86,11 @@ func (s *Server) updateWaybill(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.UpdateWaybill(r.PathValue("id"), model.Waybill{
-		Number: req.Number,
+		Number:          req.Number,
 		OriginStationID: req.OriginStationID,
-		DestStationID: req.DestStationID,
-		PackageID: req.PackageID,
-		Status: req.Status,
+		DestStationID:   req.DestStationID,
+		PackageID:       req.PackageID,
+		Status:          req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
