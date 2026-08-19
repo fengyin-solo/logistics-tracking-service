@@ -18,10 +18,10 @@ func (s *Server) registerStationRoutes(mux *http.ServeMux) {
 }
 
 type createStationRequest struct {
-	Name string `json:"name"`
-	City string `json:"city"`
+	Name    string `json:"name"`
+	City    string `json:"city"`
 	Address string `json:"address"`
-	Status string `json:"status"`
+	Status  string `json:"status"`
 }
 
 func (s *Server) createStation(w http.ResponseWriter, r *http.Request) {
@@ -31,10 +31,10 @@ func (s *Server) createStation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.CreateStation(model.Station{
-		Name: req.Name,
-		City: req.City,
+		Name:    req.Name,
+		City:    req.City,
 		Address: req.Address,
-		Status: req.Status,
+		Status:  req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -46,8 +46,8 @@ func (s *Server) createStation(w http.ResponseWriter, r *http.Request) {
 func (s *Server) listStations(w http.ResponseWriter, r *http.Request) {
 	pp := httpx.ParsePagination(r, 20, s.maxPageSize())
 	filter := model.StationFilter{
-		Name: r.URL.Query().Get("name"),
-		City: r.URL.Query().Get("city"),
+		Name:   r.URL.Query().Get("name"),
+		City:   r.URL.Query().Get("city"),
 		Status: r.URL.Query().Get("status"),
 	}
 	items, total, err := s.svc.ListStations(filter, pp.Page, pp.Size)
@@ -71,10 +71,10 @@ func (s *Server) getStation(w http.ResponseWriter, r *http.Request) {
 }
 
 type updateStationRequest struct {
-	Name string `json:"name"`
-	City string `json:"city"`
+	Name    string `json:"name"`
+	City    string `json:"city"`
 	Address string `json:"address"`
-	Status string `json:"status"`
+	Status  string `json:"status"`
 }
 
 func (s *Server) updateStation(w http.ResponseWriter, r *http.Request) {
@@ -84,10 +84,10 @@ func (s *Server) updateStation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.UpdateStation(r.PathValue("id"), model.Station{
-		Name: req.Name,
-		City: req.City,
+		Name:    req.Name,
+		City:    req.City,
 		Address: req.Address,
-		Status: req.Status,
+		Status:  req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)

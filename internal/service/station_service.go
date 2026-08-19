@@ -18,10 +18,10 @@ func (s *Service) CreateStation(input model.Station) (*model.Station, error) {
 	input.CreatedAt = now
 	input.UpdatedAt = now
 	e := &model.Station{
-		Name: input.Name,
-		City: input.City,
+		Name:    input.Name,
+		City:    input.City,
 		Address: input.Address,
-		Status: input.Status,
+		Status:  input.Status,
 	}
 	if err := s.store.CreateStation(e); err != nil {
 		return nil, err
